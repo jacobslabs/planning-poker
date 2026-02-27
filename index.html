@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ 13 Story Points</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="setup-view" class="view active">
+            <div class="card setup-card">
+                <h1>⚡ 13 Story Points</h1>
+                <p class="subtitle">Peer-to-peer agile planning.</p>
+                
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="username" placeholder="e.g., Jacob" required autocomplete="off">
+                </div>
+                
+                <div id="standard-setup-actions">
+                    <div class="actions host-actions">
+                        <div class="input-group">
+                            <label>Room Name (Optional)</label>
+                            <input type="text" id="room-name" placeholder="e.g., Sprint 42 Planning" autocomplete="off">
+                        </div>
+                        <button id="btn-create" class="primary">Create New Room</button>
+                    </div>
+                    
+                    <div class="divider"><span>or join existing</span></div>
+                    
+                    <div class="join-group">
+                        <input type="text" id="room-id-input" placeholder="Paste Room ID" autocomplete="off">
+                        <button id="btn-join" class="secondary">Join Room</button>
+                    </div>
+                </div>
+
+                <div id="link-setup-actions" style="display: none;">
+                    <button id="btn-join-link" class="primary large" style="width: 100%; margin-top: 1rem;">
+                        Join Room <span id="link-room-id-display" style="font-family: monospace;"></span>
+                    </button>
+                </div>
+
+                <p id="error-msg" class="error"></p>
+            </div>
+        </div>
+
+        <div id="room-view" class="view">
+            <nav class="top-bar">
+                <div class="nav-left">
+                    <span class="logo">⚡</span>
+                    <span id="display-room-name" class="room-title">Loading Room...</span>
+                </div>
+                <div class="nav-right">
+                    <button id="btn-copy-link" class="secondary small">Copy Invite Link</button>
+                    <button id="btn-leave" class="danger small">Leave Room</button>
+                    <span class="badge" id="role-badge"></span>
+                    <span class="room-id-pill">ID: <span id="display-room-id" class="highlight"></span></span>
+                </div>
+            </nav>
+
+            <main class="game-board">
+                <div class="action-bar">
+                    <h2 id="display-issue-name">Round 1</h2>
+                    
+                    <div id="host-action-bar" style="display: none;">
+                        <input type="text" id="issue-input" placeholder="Ticket # (e.g., PROJ-123)">
+                        <button id="btn-update-issue" class="secondary small">Update</button>
+                        
+                        <div class="divider-vertical"></div>
+                        
+                        <button id="btn-reveal" class="primary small">Reveal Estimates</button>
+                        <button id="btn-reset" class="secondary small" style="display: none;">Start Next Round</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-container">
+                    <div class="participants-grid" id="participants-grid">
+                        </div>
+                </div>
+
+                <div class="my-hand">
+                    <p class="hand-title">Choose your estimate</p>
+                    <div id="cards-container" class="cards-container">
+                        </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
